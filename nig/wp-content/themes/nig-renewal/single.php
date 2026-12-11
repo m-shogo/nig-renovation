@@ -9,6 +9,7 @@
 
 global $NowLanguage;
 global $post;
+global $categoryData;
 
 //	カテゴリIDを取得
 

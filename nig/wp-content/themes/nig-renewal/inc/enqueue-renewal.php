@@ -22,7 +22,7 @@ add_action(
 		wp_enqueue_script( 'jquery' );
 
 		wp_enqueue_style( 'nig-renewal', get_theme_file_uri( '/css/style.css' ), array(), '20261117' );
-		wp_enqueue_style( 'nig-renewal-add', get_theme_file_uri( '/css/add.css' ), array( 'nig-renewal' ), '20261117' );
+		wp_enqueue_style( 'nig-renewal-add', get_theme_file_uri( '/css/add.css' ), array( 'nig-renewal' ), '20261211' );
 		wp_enqueue_style( 'nig-renewal-modaal', get_theme_file_uri( '/css/modaal.min.css' ), array(), '20261117' );
 		wp_enqueue_style( 'nig-renewal-fa', get_theme_file_uri( '/css/all.min.css' ), array(), '6.7.2' );
 

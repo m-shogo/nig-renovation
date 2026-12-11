@@ -294,6 +294,7 @@ ACF の出し先は「固定フロントページ」または `original-frontPag
 - 記事の前後は `module_pager-02`。同じカテゴリの前後と、もともとあった戻りリンク（`listReturnButton` の URL）だけ。行き先の形は変えていない。
 - 本文の `p.icon_green`（Press release）は一覧と同じ青いラベル。
 - Events の開催日 `YYYY/MM/DD` だけ `YYYY.MM.DD`。文言「End」は変えない。灰色は既存の `jobs-past`。
+- 投稿詳細ではカテゴリと日付を見出し帯のタイトル上に表示する。通常記事は投稿日、Events は開催日があれば開催日を `YYYY.MM.DD` で表示する。終了表示も見出し帯に置く。本文の先頭から従来の日付と重複タイトルを外す。
 - PDF と外部リンクのアイコンは `#rightSlot .box` の中だけ。`common.js` の `.global_contents`（クラス）は `#global_contents`（id）に合わせていない。クラスを足すと下層全体の CSS が当たる。
 - 見出しの無い表（`wp-block-flexible-table-block-table`）に余白と罫線。`organization_table` は対象外。
 
@@ -305,11 +306,10 @@ ACF の出し先は「固定フロントページ」または `original-frontPag
 - **左列 `#leftSlot`。** 検証サイトは 2022 年から `display:none`。固定ページの中身は空。ユーザーは「必要ない」。出さない。ACF の `common-menu-01` も使わない。
 - **検証環境の URL。** 「あらゆる URL は変えない」。固定ページ、投稿、カテゴリ、投稿タイプ、年アーカイブ、`/category/`、英語 `/nig/`、日本語 `/nig/ja/`。`inc/permalink.php` は足さない。
 - **TOP の並びと、Research / Interview。** 投稿タイプ `highlights` と `interviews` は作らない。今の投稿へ読み替えない。「今はこのままでいい」なので Opportunities → Important → Scientists → News のまま。Figma の Research → Scientists → Interview → News には揃えない。
-- **スマホヘッダーの対象者4リンク。** Figma の SP には描いてあるが、仕様と「これいらない」で出さない。緑バーの下に PC の7項目が見えるのは、その非表示をまだ頼まれていないため。
+- **スマホヘッダー。** 対象者4リンクは仕様どおり出さない。画面幅が 768px 未満では緑バーの下にある PC 用の `module_menu-01` を非表示にする。スマホのメニュー項目はハンバーガーボタンから開く。
 - **ヘッダー・フッターの文言差。** 直す指示が無い。JA フッターの「調達情報」（テーマの `_footer.php` にあり Figma には無い）、5枚目の関連機関名（テーマは未来科学システム共創施設、Figma はデータサイエンス共同利用基盤施設）、メニュー名「共同研究・研究支援案内」（Figma は事業）。メニュー文言は変えない。
 - **検索。** 決まるまで `/googlesearch_ja`。`action="/"` や `?s=` にしない。
 - **`body.en-US`。** 新しい CSS がこのクラスを見ている。WPML から同じクラスを出して、セレクタは書き換えていない。段階 3 の「やめる」は未実施。
 - **セミナー、Font Awesome Pro の公開、Important の見本1件。** セミナーは未決。Pro の webfont を公開リポジトリに置いてよいかは未決。Important の1件は枠を見えるように入れた見本。消す指示はない。
 - **無い画像。** uploads が手元に無いパスは 404。`https://www.nig.ac.jp` へ取りにいかない。
 - **`categorytemp-en.php` と `categorytemp-ja.php`。** 一覧ではなく本文をそのまま出すテンプレート。`module_newsList-01` にはしていない。
-- **記事日付の `the_date()`。** サイトの日付形式のまま。`Y.m.d` にしたのは Events の開催日だけ。

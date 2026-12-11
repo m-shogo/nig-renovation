@@ -250,10 +250,43 @@ function nig_renewal_breadcrumb_items() {
 }
 
 function nig_renewal_render_lower_heading() {
+	global $categoryData;
+
 	$title = nig_renewal_lower_title();
+	$is_article = is_single() && ! is_singular( '_recruitment' );
 	echo '<div class="global_mainVisual"><div class="global_inner">';
+	if ( $is_article ) {
+		$date = get_the_date( 'Y.m.d' );
+		$datetime = get_the_date( 'Y-m-d' );
+		$labels = '';
+		if ( $categoryData instanceof WP_Term ) {
+			$labels = '<span class="label ' . esc_attr( sanitize_html_class( $categoryData->slug ) ) . '">' . esc_html( $categoryData->name ) . '</span>';
+			if ( in_array( $categoryData->slug, array( 'events', 'events_ja' ), true ) ) {
+				$event_date = get_post_meta( get_queried_object_id(), 'holdday', true );
+				if ( $event_date ) {
+					$date = nig_renewal_slash_date( $event_date );
+					$datetime = preg_match( '/^\d{4}\.\d{2}\.\d{2}$/', $date ) ? str_replace( '.', '-', $date ) : '';
+					$labels .= nig_renewal_news_labels( _plusEndIcon( $event_date ) );
+				}
+			}
+		}
+
+		echo '<div class="singleTitle"><div class="date">';
+		if ( $datetime ) {
+			echo '<time datetime="' . esc_attr( $datetime ) . '">' . esc_html( $date ) . '</time>';
+		} elseif ( $date ) {
+			echo '<span>' . esc_html( $date ) . '</span>';
+		}
+		if ( $labels !== '' ) {
+			echo '<p class="category _cat">' . $labels . '</p>';
+		}
+		echo '</div>';
+	}
 	if ( $title ) {
 		echo '<h1 class="gm_title"><span>' . esc_html( $title ) . '</span></h1>';
+	}
+	if ( $is_article ) {
+		echo '</div>';
 	}
 	echo '</div></div>';
 	echo '<nav class="module_breadCrumb"><div class="global_inner"><ul class="module_breadCrumb-01">';

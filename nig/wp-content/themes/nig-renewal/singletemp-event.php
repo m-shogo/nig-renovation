@@ -4,15 +4,6 @@ global $menuColor , $root_page , $categoryData , $_hpRootDir , $NowLanguage ;
 global $post;
 global $notCate;
 
-$d = get_post_custom_values('holdday');
-if( isset( $d[0] ) && $d[0] ){
-	$endIcon = _plusEndIcon( $d[0] );
-
-	$holdDay = sprintf( '<div class="data">%s%s</div>' , esc_html( nig_renewal_slash_date( $d[0] ) ) , $endIcon );
-}else{
-	$holdDay = '';
-}
-
 
 ?>
 	<div class="mainWrapp <?php echo $menuColor; ?>">
@@ -58,8 +49,6 @@ $_myDB->my_get_year_archives($categoryData->cat_ID);
 			</div>
 		
 			<div id="rightSlot">
-				<?php echo $holdDay; ?>
-				<h2><?php the_title(); _plusTitle();  ?></h2>
                 <?php if( get_field('subtitle') ): ?>
                     <div class="custom-Subtitle"><?php echo get_field('subtitle') ;?></div>
                 <?php endif ;?>

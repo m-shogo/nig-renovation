@@ -2,12 +2,6 @@
 
 global $menuColor , $root_page , $categoryData , $_hpRootDir , $NowLanguage ;
 global $notCate;
-$d = get_post_custom_values('holdday');
-if( isset( $d[0] ) && $d[0] ){
-	$holdDay = sprintf( '<div class="data">%s</div>' , $d[0]  );
-}else{
-	$holdDay = '';
-}
 
 
 ?>
@@ -59,9 +53,6 @@ if( isset( $d[0] ) && $d[0] ){
 			</div>
 		
 			<div id="rightSlot">
-				<?php echo $holdDay;?>
-				<?php the_date(); ?>
-				<h2><?php the_title(); _plusTitle();  ?></h2>
                 <?php if( get_field('subtitle') ): ?>
                     <div class="custom-Subtitle"><?php echo get_field('subtitle') ;?></div>
                 <?php endif ;?>

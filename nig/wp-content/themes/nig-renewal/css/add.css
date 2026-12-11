@@ -1,0 +1,5 @@
+@media (width < 768px) {
+  .headerNavigation .headerNavigationInner > .module_menu-01 {
+    display: none;
+  }
+}
